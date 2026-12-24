@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Navidad! • Susana, Wilmari, Angie, Kelly y Win</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: '#8B1E2E',
+                        'crimson-deep': '#5A101B',
+                        pine: '#0F2920',
+                        'pine-mid': '#194032',
+                        gold: '#D8B45A',
+                        'gold-soft': '#F5E6B8',
+                        cream: '#FAF6EE'
+                    },
+                    fontFamily: {
+                        script: ['"Dancing Script"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background:
+                radial-gradient(circle at 18% 20%, rgba(216, 180, 90, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 82% 28%, rgba(139, 30, 46, 0.22) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(25, 64, 50, 0.55) 0%, transparent 50%),
+                linear-gradient(180deg, #091B15 0%, #0F2920 45%, #071410 100%);
+            color: #FAF6EE;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Bokeh decorativo sutil */
+        .bokeh {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(55px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.32;
+            animation: floatBokeh 12s ease-in-out infinite alternate;
+        }
+        @keyframes floatBokeh {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-22px) scale(1.08); }
+        }
+
+        /* Canvas de nieve y confeti */
+        #snow-canvas, #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #snow-canvas { z-index: 1; }
+        #confetti-canvas { z-index: 60; }
+
+        /* Guirnalda de luces delicadas */
+        .lights-wire {
+            position: relative;
+            width: 100%;
+            height: 44px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            z-index: 20;
+            border-top: 1.5px solid rgba(216, 180, 90, 0.25);
+        }
+        .bulb {
+            position: relative;
+            width: 10px;
+            height: 15px;
+            border-radius: 50%;
+            margin-top: 8px;
+            animation: gentleTwinkle 2.4s infinite alternate ease-in-out;
+        }
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 2.5px;
+            width: 5px;
+            height: 5px;
+            background: #232323;
+            border-radius: 1.5px;
+        }
+        .bulb-gold {
+            background: #FFE29A;
+            box-shadow: 0 0 12px 3px rgba(255, 226, 154, 0.75);
+        }
+        .bulb-crimson {
+            background: #FF6B81;
+            box-shadow: 0 0 12px 3px rgba(255, 107, 129, 0.7);
+        }
+        .bulb-warm {
+            background: #FFF3D1;
+            box-shadow: 0 0 10px 2px rgba(255, 243, 209, 0.7);
+        }
+        @keyframes gentleTwinkle {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.06); }
+        }
+
+        /* Texto dorado brillante */
+        .gold-text {
+            background: linear-gradient(120deg, #F5E6B8 0%, #D8B45A 48%, #FFF4CE 72%, #C9A042 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Tarjeta principal cristalina */
+        .hero-card {
+            background: linear-gradient(160deg, rgba(25, 64, 50, 0.58) 0%, rgba(11, 30, 23, 0.72) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(216, 180, 90, 0.32);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Polaroid limpia y elegante */
+        .polaroid {
+            background: linear-gradient(180deg, #FFFDF9 0%, #F5EFE3 100%);
+            padding: 12px 12px 22px 12px;
+            border-radius: 6px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(216, 180, 90, 0.35);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .polaroid::after {
+            content: '';
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 18px;
+            background: rgba(216, 180, 90, 0.42);
+            border: 1px solid rgba(255, 245, 210, 0.35);
+            backdrop-filter: blur(2px);
+            border-radius: 2px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+        }
+        .polaroid:hover {
+            transform: translateY(-10px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 28px 55px rgba(0, 0, 0, 0.58), 0 0 24px rgba(216, 180, 90, 0.35);
+            z-index: 20;
+        }
+        .tilt-1 { transform: rotate(-2.4deg); }
+        .tilt-2 { transform: rotate(1.8deg); }
+        .tilt-3 { transform: rotate(-1.6deg); }
+        .tilt-4 { transform: rotate(2.3deg); }
+
+        /* Fallback elegante para foto no cargada (sin textos técnicos) */
+        .photo-fallback {
+            background:
+                radial-gradient(circle at 30% 25%, rgba(216, 180, 90, 0.25) 0%, transparent 55%),
+                linear-gradient(145deg, #6E1624 0%, #3F0C15 58%, #1C0A10 100%);
+        }
+
+        /* Botones de amigas */
+        .friend-badge {
+            background: linear-gradient(145deg, rgba(139, 30, 46, 0.85), rgba(90, 16, 27, 0.92));
+            border: 1px solid rgba(216, 180, 90, 0.55);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .friend-badge:hover {
+            transform: translateY(-4px);
+            border-color: #F5E6B8;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(216, 180, 90, 0.35);
+        }
+
+        /* Botones flotantes minimalistas */
+        .fab-btn {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.25s ease;
+        }
+        .fab-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+        }
+
+        /* Modales */
+        .modal-backdrop {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: opacity 0.3s ease;
+        }
+        .modal-panel {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-gold selection:text-pine">
+
+    <!-- Luces Bokeh de fondo -->
+    <div class="bokeh w-72 h-72 bg-gold top-16 -left-16"></div>
+    <div class="bokeh w-80 h-80 bg-crimson top-1/3 -right-20" style="animation-delay: -4s;"></div>
+    <div class="bokeh w-64 h-64 bg-gold bottom-12 left-1/3" style="animation-delay: -8s;"></div>
+
+    <!-- Nieve y Confeti -->
+    <canvas id="snow-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Guirnalda superior -->
+    <div id="lights" class="lights-wire"></div>
+
+    <!-- Contenido Principal -->
+    <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-28">
+
+        <!-- Hero Section -->
+        <header class="hero-card rounded-[2rem] max-w-3xl mx-auto px-6 py-10 sm:px-12 sm:py-14 text-center mb-16">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold/15 border border-gold/40 mb-5 shadow-lg">
+                <svg class="w-7 h-7 text-gold-soft" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.4 6.6L21 9.2l-5 4.6 1.5 6.8L12 17.2 6.5 20.6 8 13.8 3 9.2l6.6-.6L12 2z"/>
+                </svg>
+            </div>
+
+            <p class="uppercase tracking-[0.28em] text-[11px] sm:text-xs text-gold-soft/85 font-medium mb-3">
+                Con todo mi cariño
+            </p>
+
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl font-bold gold-text leading-tight mb-4 drop-shadow">
+                ¡Feliz Navidad!
+            </h1>
+
+            <p class="font-serif italic text-lg sm:text-2xl text-gold-soft mb-6">
+                Susana, Wilmari, Angie, Kelly y Win
+            </p>
+
+            <div class="flex items-center justify-center gap-3 mb-7">
+                <span class="h-px w-14 bg-gradient-to-r from-transparent to-gold/80"></span>
+                <span class="text-gold text-sm">✦</span>
+                <span class="h-px w-14 bg-gradient-to-l from-transparent to-gold/80"></span>
+            </div>
+
+            <p class="text-cream/92 text-sm sm:text-base leading-relaxed font-light max-w-2xl mx-auto mb-4">
+                En esta Navidad quiero agradecerles por ser uno de los regalos más bonitos de mi vida. Gracias por cada risa que nos ha curado el alma, por los abrazos sinceros, las confidencias y por estar siempre ahí en cada paso.
+            </p>
+            <p class="text-cream/92 text-sm sm:text-base leading-relaxed font-light max-w-2xl mx-auto">
+                Que esta noche brille con paz, amor y mucha salud en sus hogares, y que el nuevo año nos regale muchos más sueños cumplidos y momentos inolvidables juntas. ¡Las quiero infinito!
+            </p>
+        </header>
+
+        <!-- Sección de las 5 Amigas -->
+        <section class="max-w-4xl mx-auto text-center mb-20">
+            <h2 class="font-serif text-2xl sm:text-3xl text-gold-soft mb-2">
+                Un Brindis por Cada Una
+            </h2>
+            <p class="text-cream/70 text-xs sm:text-sm font-light mb-8">
+                Elige un nombre para descubrir tu mensaje especial
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4">
+                <button onclick="openFriendModal('Susana')" class="friend-badge px-6 py-3 rounded-full flex items-center gap-2.5 text-cream active:scale-95">
+                    <span class="text-gold-soft text-base">✦</span>
+                    <span class="font-serif text-lg tracking-wide">Susana</span>
+                </button>
+                <button onclick="openFriendModal('Wilmari')" class="friend-badge px-6 py-3 rounded-full flex items-center gap-2.5 text-cream active:scale-95">
+                    <span class="text-gold-soft text-base">✦</span>
+                    <span class="font-serif text-lg tracking-wide">Wilmari</span>
+                </button>
+                <button onclick="openFriendModal('Angie')" class="friend-badge px-6 py-3 rounded-full flex items-center gap-2.5 text-cream active:scale-95">
+                    <span class="text-gold-soft text-base">✦</span>
+                    <span class="font-serif text-lg tracking-wide">Angie</span>
+                </button>
+                <button onclick="openFriendModal('Kelly')" class="friend-badge px-6 py-3 rounded-full flex items-center gap-2.5 text-cream active:scale-95">
+                    <span class="text-gold-soft text-base">✦</span>
+                    <span class="font-serif text-lg tracking-wide">Kelly</span>
+                </button>
+                <button onclick="openFriendModal('Win')" class="friend-badge px-6 py-3 rounded-full flex items-center gap-2.5 text-cream active:scale-95">
+                    <span class="text-gold-soft text-base">✦</span>
+                    <span class="font-serif text-lg tracking-wide">Win</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Galería Polaroid de 4 Recuerdos -->
+        <section class="mb-12">
+            <div class="text-center mb-12">
+                <p class="uppercase tracking-[0.25em] text-[11px] text-gold/90 mb-2">
+                    Nuestro Álbum
+                </p>
+                <h2 class="font-script text-5xl sm:text-6xl gold-text">
+                    Momentos que Atesoramos
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-9 sm:gap-7 px-2">
+                <!-- Polaroid 1 -->
+                <figure class="polaroid tilt-1" onclick="openLightbox('img/momento1.jpg', 'Risas que nunca faltan')">
+                    <div class="relative w-full aspect-[4/4.3] rounded-[3px] overflow-hidden photo-fallback flex items-center justify-center">
+                        <img src="img/momento1.jpg"
+                             alt="Risas que nunca faltan"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                             class="w-full h-full object-cover transition duration-700 hover:scale-105">
+                        <div class="hidden absolute inset-0 flex-col items-center justify-center text-gold-soft/80">
+                            <svg class="w-11 h-11 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <figcaption class="font-script text-2xl text-crimson text-center mt-4 leading-tight">
+                        Risas que nunca faltan
+                    </figcaption>
+                </figure>
+
+                <!-- Polaroid 2 -->
+                <figure class="polaroid tilt-2" onclick="openLightbox('img/momento2.jpg', 'Nuestros mejores momentos')">
+                    <div class="relative w-full aspect-[4/4.3] rounded-[3px] overflow-hidden photo-fallback flex items-center justify-center">
+                        <img src="img/momento2.jpg"
+                             alt="Nuestros mejores momentos"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                             class="w-full h-full object-cover transition duration-700 hover:scale-105">
+                        <div class="hidden absolute inset-0 flex-col items-center justify-center text-gold-soft/80">
+                            <svg class="w-11 h-11 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2l2.4 6.6L21 9.2l-5 4.6 1.5 6.8L12 17.2 6.5 20.6 8 13.8 3 9.2l6.6-.6L12 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <figcaption class="font-script text-2xl text-crimson text-center mt-4 leading-tight">
+                        Nuestros mejores momentos
+                    </figcaption>
+                </figure>
+
+                <!-- Polaroid 3 -->
+                <figure class="polaroid tilt-3" onclick="openLightbox('img/momento3.jpg', 'Amistad que vale oro')">
+                    <div class="relative w-full aspect-[4/4.3] rounded-[3px] overflow-hidden photo-fallback flex items-center justify-center">
+                        <img src="img/momento3.jpg"
+                             alt="Amistad que vale oro"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                             class="w-full h-full object-cover transition duration-700 hover:scale-105">
+                        <div class="hidden absolute inset-0 flex-col items-center justify-center text-gold-soft/80">
+                            <svg class="w-11 h-11 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2C9.24 2 7 4.24 7 7c0 1.38.56 2.63 1.46 3.54L12 14.08l3.54-3.54A4.98 4.98 0 0017 7c0-2.76-2.24-5-5-5zm0 14.5l-5.5 4.5 1.4-6.9L3 9.6l6.9-.6L12 2.5l2.1 6.5 6.9.6-4.9 4.5 1.4 6.9L12 16.5z" opacity=".2"/>
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <figcaption class="font-script text-2xl text-crimson text-center mt-4 leading-tight">
+                        Amistad que vale oro
+                    </figcaption>
+                </figure>
+
+                <!-- Polaroid 4 -->
+                <figure class="polaroid tilt-4" onclick="openLightbox('img/momento4.jpg', 'Por mil navidades juntas')">
+                    <div class="relative w-full aspect-[4/4.3] rounded-[3px] overflow-hidden photo-fallback flex items-center justify-center">
+                        <img src="img/momento4.jpg"
+                             alt="Por mil navidades juntas"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                             class="w-full h-full object-cover transition duration-700 hover:scale-105">
+                        <div class="hidden absolute inset-0 flex-col items-center justify-center text-gold-soft/80">
+                            <svg class="w-11 h-11 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2l2.4 6.6L21 9.2l-5 4.6 1.5 6.8L12 17.2 6.5 20.6 8 13.8 3 9.2l6.6-.6L12 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <figcaption class="font-script text-2xl text-crimson text-center mt-4 leading-tight">
+                        Por mil navidades juntas
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center mt-20 pt-8 border-t border-gold/20">
+            <p class="font-script text-3xl text-gold-soft mb-1">
+                Susana • Wilmari • Angie • Kelly • Win
+            </p>
+            <p class="text-cream/60 text-xs tracking-widest uppercase">
+                ¡Felices Fiestas y Próspero Año Nuevo!
+            </p>
+        </footer>
+    </main>
+
+    <!-- Botones Flotantes Minimalistas -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+        <button id="btn-confetti"
+                aria-label="Lanzar confeti dorado"
+                class="fab-btn w-12 h-12 rounded-full bg-gradient-to-br from-gold-soft via-gold to-[#B89030] text-pine shadow-xl border border-white/30 flex items-center justify-center text-xl">
+            ✨
+        </button>
+        <button id="btn-music"
+                aria-label="Reproducir o pausar música navideña"
+                class="fab-btn w-12 h-12 rounded-full bg-pine-mid/85 text-gold-soft shadow-xl border border-gold/45 flex items-center justify-center text-lg">
+            <span id="music-icon">♪</span>
+        </button>
+    </div>
+
+    <!-- Modal de Mensaje por Amiga -->
+    <div id="friend-modal" class="modal-backdrop fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 opacity-0">
+        <div id="friend-panel" class="modal-panel hero-card max-w-md w-full rounded-[2rem] p-8 sm:p-10 text-center relative scale-95 opacity-0">
+            <button onclick="closeFriendModal()"
+                    aria-label="Cerrar"
+                    class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-crimson text-cream flex items-center justify-center transition">
+                ✕
+            </button>
+            <div id="modal-symbol" class="text-4xl mb-3 text-gold-soft">✦</div>
+            <h3 id="modal-name" class="font-script text-5xl gold-text font-bold mb-3"></h3>
+            <div class="w-16 h-px bg-gold/60 mx-auto mb-5"></div>
+            <p id="modal-text" class="text-cream/92 text-sm sm:text-base leading-relaxed font-light mb-7"></p>
+            <button onclick="closeFriendModal(); launchConfetti();"
+                    class="px-7 py-2.5 rounded-full bg-gradient-to-r from-gold to-gold-soft text-pine font-semibold text-sm shadow-lg hover:brightness-105 transition active:scale-95">
+                ¡Salud por nosotras!
+            </button>
+        </div>
+    </div>
+
+    <!-- Lightbox de Fotos -->
+    <div id="lightbox" class="modal-backdrop fixed inset-0 bg-black/85 z-50 hidden items-center justify-center p-4 opacity-0" onclick="closeLightbox(event)">
+        <div id="lightbox-panel" class="modal-panel relative max-w-2xl w-full flex flex-col items-center scale-95 opacity-0">
+            <button onclick="closeLightbox()"
+                    aria-label="Cerrar imagen"
+                    class="absolute -top-11 right-0 w-9 h-9 rounded-full bg-white/15 hover:bg-crimson text-white flex items-center justify-center transition">
+                ✕
+            </button>
+            <div class="bg-cream p-3 pb-5 rounded-md shadow-2xl w-full max-w-lg">
+                <div class="w-full max-h-[68vh] overflow-hidden rounded-sm photo-fallback flex items-center justify-center aspect-[4/4.2]">
+                    <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover" onerror="this.style.display='none';">
+                </div>
+                <p id="lightbox-caption" class="font-script text-3xl text-crimson text-center mt-4"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Mensajes personalizados para cada amiga ---
+        const friendMessages = {
+            Susana: {
+                symbol: "🌟",
+                text: "Querida Susana, gracias por iluminar nuestros días con tu alegría y tu cariño tan genuino. Que esta Navidad te regale tanta paz, amor y felicidad como la que tú siempre nos compartes."
+            },
+            Wilmari: {
+                symbol: "🎁",
+                text: "Mi querida Wilmari, tener tu amistad es uno de los regalos más hermosos de la vida. Que cada uno de tus sueños encuentre su camino en estas fiestas y que nunca te falten motivos para sonreír."
+            },
+            Angie: {
+                symbol: "❄️",
+                text: "Hermosa Angie, gracias por tu lealtad, tus consejos y las risas que solo contigo son posibles. Te deseo una Navidad llena de magia, abrazos apretados y puras bendiciones para el nuevo año."
+            },
+            Kelly: {
+                symbol: "🔔",
+                text: "Querida Kelly, tu dulzura y tu gran corazón hacen que nuestro grupo sea aún más especial. Que en tu hogar suene siempre la alegría y que esta Navidad te abrace con mucha salud y amor."
+            },
+            Win: {
+                symbol: "✨",
+                text: "Querida Win, qué suerte tan grande coincidir contigo. Gracias por cada recuerdo bonito y por estar siempre presente. ¡Que la estrella de la Navidad ilumine tu vida y todos tus proyectos!"
+            }
+        };
+
+        // --- Modal de amigas ---
+        function openFriendModal(name) {
+            const info = friendMessages[name];
+            if (!info) return;
+            document.getElementById('modal-symbol').textContent = info.symbol;
+            document.getElementById('modal-name').textContent = name;
+            document.getElementById('modal-text').textContent = info.text;
+
+            const modal = document.getElementById('friend-modal');
+            const panel = document.getElementById('friend-panel');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                panel.classList.remove('scale-95', 'opacity-0');
+                panel.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeFriendModal() {
+            const modal = document.getElementById('friend-modal');
+            const panel = document.getElementById('friend-panel');
+            modal.classList.add('opacity-0');
+            panel.classList.remove('scale-100', 'opacity-100');
+            panel.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }, 250);
+        }
+
+        document.getElementById('friend-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'friend-modal') closeFriendModal();
+        });
+
+        // --- Lightbox de fotos ---
+        function openLightbox(src, caption) {
+            const img = document.getElementById('lightbox-img');
+            img.style.display = 'block';
+            img.src = src;
+            img.alt = caption;
+            document.getElementById('lightbox-caption').textContent = caption;
+
+            const box = document.getElementById('lightbox');
+            const panel = document.getElementById('lightbox-panel');
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            requestAnimationFrame(() => {
+                box.classList.remove('opacity-0');
+                panel.classList.remove('scale-95', 'opacity-0');
+                panel.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeLightbox(event) {
+            if (event && event.target.id !== 'lightbox') return;
+            const box = document.getElementById('lightbox');
+            const panel = document.getElementById('lightbox-panel');
+            box.classList.add('opacity-0');
+            panel.classList.remove('scale-100', 'opacity-100');
+            panel.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                box.classList.remove('flex');
+                box.classList.add('hidden');
+            }, 250);
+        }
+
+        // --- Guirnalda de luces ---
+        function buildLights() {
+            const container = document.getElementById('lights');
+            const count = Math.max(12, Math.floor(window.innerWidth / 64));
+            const styles = ['bulb-gold', 'bulb-warm', 'bulb-crimson'];
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = `bulb ${styles[i % styles.length]}`;
+                bulb.style.animationDelay = `${(i % 6) * 0.35}s`;
+                container.appendChild(bulb);
+            }
+        }
+
+        // --- Nieve suave en Canvas ---
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let flakes = [];
+        let confetti = [];
+
+        function resizeAll() {
+            snowCanvas.width = confettiCanvas.width = window.innerWidth;
+            snowCanvas.height = confettiCanvas.height = window.innerHeight;
+            buildLights();
+        }
+
+        function initSnow() {
+            flakes = [];
+            const total = Math.min(85, Math.floor(window.innerWidth / 16));
+            for (let i = 0; i < total; i++) {
+                flakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: Math.random() * 2.4 + 0.8,
+                    s: Math.random() * 0.75 + 0.25,
+                    d: Math.random() * 0.5 - 0.25,
+                    o: Math.random() * 0.6 + 0.2
+                });
+            }
+        }
+
+        function drawSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            for (const f of flakes) {
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 250, 238, ${f.o})`;
+                snowCtx.fill();
+
+                f.y += f.s;
+                f.x += f.d + Math.sin(f.y * 0.012) * 0.22;
+
+                if (f.y > snowCanvas.height + 5) {
+                    f.y = -6;
+                    f.x = Math.random() * snowCanvas.width;
+                }
+                if (f.x > snowCanvas.width) f.x = 0;
+                if (f.x < 0) f.x = snowCanvas.width;
+            }
+            requestAnimationFrame(drawSnow);
+        }
+
+        // --- Confeti dorado ---
+        function launchConfetti() {
+            const colors = ['#D8B45A', '#F5E6B8', '#FFF8DC', '#C9A042', '#9B2235'];
+            for (let i = 0; i < 85; i++) {
+                confetti.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 260,
+                    y: window.innerHeight * 0.38,
+                    vx: (Math.random() - 0.5) * 13,
+                    vy: (Math.random() - 1) * 12 - 2,
+                    w: Math.random() * 7 + 4,
+                    h: Math.random() * 4 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    vr: (Math.random() - 0.5) * 0.22,
+                    life: 110
+                });
+            }
+        }
+
+        function drawConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const p = confetti[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.24;
+                p.rot += p.vr;
+                p.life--;
+
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate(p.rot);
+                confettiCtx.globalAlpha = Math.max(0, p.life / 110);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                confettiCtx.restore();
+
+                if (p.life <= 0) confetti.splice(i, 1);
+            }
+            requestAnimationFrame(drawConfetti);
+        }
+
+        document.getElementById('btn-confetti').addEventListener('click', launchConfetti);
+
+        // --- Cajita de música navideña (Web Audio API) ---
+        let audioCtx = null;
+        let isPlaying = false;
+        let musicTimer = null;
+
+        const notes = [
+            { f: 392.00, d: 0.45 }, { f: 523.25, d: 0.45 },
+            { f: 523.25, d: 0.24 }, { f: 587.33, d: 0.24 }, { f: 523.25, d: 0.24 }, { f: 493.88, d: 0.24 },
+            { f: 440.00, d: 0.45 }, { f: 440.00, d: 0.45 },
+            { f: 440.00, d: 0.45 }, { f: 587.33, d: 0.45 },
+            { f: 587.33, d: 0.24 }, { f: 659.25, d: 0.24 }, { f: 587.33, d: 0.24 }, { f: 523.25, d: 0.24 },
+            { f: 493.88, d: 0.45 }, { f: 392.00, d: 0.45 }
+        ];
+
+        function chime(freq, dur) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.075, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur * 1.7);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + dur * 1.8);
+        }
+
+        function loopMelody(idx = 0) {
+            if (!isPlaying) return;
+            const n = notes[idx];
+            chime(n.f, n.d);
+            musicTimer = setTimeout(() => loopMelody((idx + 1) % notes.length), n.d * 1000);
+        }
+
+        document.getElementById('btn-music').addEventListener('click', () => {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            isPlaying = !isPlaying;
+            const icon = document.getElementById('music-icon');
+            if (isPlaying) {
+                icon.textContent = '❚❚';
+                loopMelody(0);
+            } else {
+                icon.textContent = '♪';
+                clearTimeout(musicTimer);
+            }
+        });
+
+        // --- Inicio ---
+        window.addEventListener('resize', resizeAll);
+        window.onload = function () {
+            resizeAll();
+            initSnow();
+            drawSnow();
+            drawConfetti();
+        };
+    </script>
+</body>
+</html>
